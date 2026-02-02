@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Für Zehra 💘</title>
+
+<style>
+    body {
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #fff0f5, #ffe3ed);
+        font-family: 'Segoe UI', sans-serif;
+        text-align: center;
+        cursor: default;
+    }
+
+    .card {
+        background: white;
+        padding: 45px;
+        border-radius: 22px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        max-width: 460px;
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        color: #d6336c;
+        opacity: 0;
+        animation: fadeIn 2.8s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        to { opacity: 1; }
+    }
+
+    button {
+        margin: 22px;
+        padding: 14px 32px;
+        font-size: 17px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+
+    .yes {
+        background: #ff4d6d;
+        color: white;
+    }
+
+    .yes:hover {
+        transform: scale(1.08);
+    }
+
+    .no {
+    background: #6c757d;  /* etwas dunkleres Grau, aber nicht schwarz */
+    color: white;         /* Schriftfarbe weiß */
+    position: fixed;
+    z-index: 3;
+    pointer-events: none; /* 🔒 nicht klickbar */
+    transition: left 0.25s ease-out, top 0.25s ease-out;
+}
+
+
+    /* Herzen */
+    .heart {
+        position: fixed;
+        top: -40px;
+        width: 30px;
+        height: 30px;
+        background: #ff4d6d;
+        transform: rotate(45deg);
+        animation: fall linear forwards;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-size: 9px;
+        font-weight: bold;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .heart::before,
+    .heart::after {
+        content: "";
+        width: 30px;
+        height: 30px;
+        background: #ff4d6d;
+        border-radius: 50%;
+        position: absolute;
+    }
+
+    .heart::before {
+        top: -15px;
+        left: 0;
+    }
+
+    .heart::after {
+        left: -15px;
+        top: 0;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh) rotate(45deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>Zehra Aslan,<br>willst du mein Valentinstags-Date sein? 💘</h1>
+    <button class="yes" onclick="yes()">JA 💖</button>
+</div>
+
+<button class="no" id="noBtn">Nein 😳</button>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+
+// sichere Startposition (sichtbar!)
+noBtn.style.left = "50%";
+noBtn.style.top = "65%";
+noBtn.style.transform = "translate(-50%, -50%)";
+
+
+let btnX = window.innerWidth * 0.5;
+let btnY = window.innerHeight * 0.65;
+
+noBtn.style.left = btnX + "px";
+noBtn.style.top = btnY + "px";
+noBtn.style.transform = "translate(-50%, -50%)";
+
+document.addEventListener("mousemove", (e) => {
+    const dx = btnX - e.clientX;
+    const dy = btnY - e.clientY;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+
+    const safeDistance = 150;
+
+    if (distance < safeDistance) {
+        const angle = Math.atan2(dy, dx);
+
+        btnX += Math.cos(angle) * 25;
+        btnY += Math.sin(angle) * 25;
+
+        // Bildschirmgrenzen einhalten
+        btnX = Math.max(80, Math.min(window.innerWidth - 80, btnX));
+        btnY = Math.max(80, Math.min(window.innerHeight - 80, btnY));
+
+        noBtn.style.left = btnX + "px";
+        noBtn.style.top = btnY + "px";
+    }
+});
+
+
+    function yes() {
+        document.getElementById("card").innerHTML = `
+            <h1>YEYY, du hast meine Einladung angenommen! Dich erwartet wunderschönes💕</h1>
+            <p style="margin-top:22px;font-size:17px;">
+                Iyi ki sevgilimsin meleğim,<br>
+                sana en güzel sevgililer günü yaşatacağım ❤️
+            </p>
+        `;
+        noBtn.remove();
+        startHearts();
+    }
+
+    function startHearts() {
+        for (let i = 0; i < 160; i++) {
+            setTimeout(createHeart, i * 240);
+        }
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "Z+E";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6500);
+    }
+</script>
+
+</body>
+</html>
+
